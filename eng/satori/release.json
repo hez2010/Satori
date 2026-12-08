@@ -1,0 +1,5 @@
+{
+  "satori": "3927d26040372a6d5554c34adaab0b3eebc7a0f8",
+  "runtime": "145807f53251a716459278d9481304bb98378956",
+  "notes": "Backported Satori #159, #163 and #165 from main, including full GC notifications."
+}
