@@ -1,0 +1,5 @@
+{
+  "satori": "a6bf0abb2350b1bfbec0bb354e9751fe753176e9",
+  "runtime": "07acc81419160f50587e2351c12401ce930fe4db",
+  "notes": "Additional fix: PR #134 reduces weak-reference blocking during Java interop."
+}
