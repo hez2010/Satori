@@ -1,0 +1,5 @@
+{
+  "satori": "3927d26040372a6d5554c34adaab0b3eebc7a0f8",
+  "runtime": "107933a553cffec482783cc6b83c894aa493606b",
+  "notes": "Backported Satori #142, #143, #148, #159, #163, #165, #166 and #167 from main, including thread-local GC diagnostics, concurrent worker improvements and no-GC regions."
+}
