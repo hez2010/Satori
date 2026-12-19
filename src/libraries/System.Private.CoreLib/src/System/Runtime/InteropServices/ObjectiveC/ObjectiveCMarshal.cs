@@ -35,7 +35,13 @@ namespace System.Runtime.InteropServices.ObjectiveC
             RuntimeMethodHandle lastMethod,
             out IntPtr context);
 
-        private static UnhandledExceptionPropagationHandler? s_unhandledExceptionPropagationHandler;
+        // The handler is read while dispatching every exception that reaches a reverse P/Invoke boundary,
+        // including OutOfMemoryException. It is kept in a type without a static constructor, so reading it
+        // does not run the ObjectiveCMarshal static constructor, which allocates.
+        private static class UnhandledExceptionPropagation
+        {
+            internal static UnhandledExceptionPropagationHandler? s_handler;
+        }
 
         /// <summary>
         /// Initialize the Objective-C marshalling API.
@@ -68,12 +74,12 @@ namespace System.Runtime.InteropServices.ObjectiveC
             ArgumentNullException.ThrowIfNull(trackedObjectEnteredFinalization);
             ArgumentNullException.ThrowIfNull(unhandledExceptionPropagationHandler);
 
-            if (s_unhandledExceptionPropagationHandler != null
+            if (UnhandledExceptionPropagation.s_handler != null
                 || !TryInitializeReferenceTracker(beginEndCallback, isReferencedCallback, trackedObjectEnteredFinalization))
             {
                 throw new InvalidOperationException(SR.InvalidOperation_ReinitializeObjectiveCMarshal);
             }
-            s_unhandledExceptionPropagationHandler = unhandledExceptionPropagationHandler;
+            UnhandledExceptionPropagation.s_handler = unhandledExceptionPropagationHandler;
         }
 
         /// <summary>

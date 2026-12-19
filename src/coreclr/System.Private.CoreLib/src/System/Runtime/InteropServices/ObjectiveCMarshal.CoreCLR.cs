@@ -42,7 +42,7 @@ namespace System.Runtime.InteropServices.ObjectiveC
 
         internal static bool AvailableUnhandledExceptionPropagation()
         {
-            return s_unhandledExceptionPropagationHandler != null;
+            return UnhandledExceptionPropagation.s_handler != null;
         }
 
         internal static unsafe void* InvokeUnhandledExceptionPropagation(
@@ -51,12 +51,12 @@ namespace System.Runtime.InteropServices.ObjectiveC
             out IntPtr context)
         {
             context = IntPtr.Zero;
-            if (s_unhandledExceptionPropagationHandler == null)
+            if (UnhandledExceptionPropagation.s_handler == null)
                 return null;
 
             Debug.Assert(methodInfoStub is RuntimeMethodInfoStub);
             var runtimeHandle = new RuntimeMethodHandle((RuntimeMethodInfoStub)methodInfoStub);
-            var callback = s_unhandledExceptionPropagationHandler(exception, runtimeHandle, out context);
+            var callback = UnhandledExceptionPropagation.s_handler(exception, runtimeHandle, out context);
             if (callback != null)
                 return callback;
 

@@ -214,6 +214,10 @@ public:
                                                     //
                                                     // On Unix this is an optimization to not queue up more signals when one is
                                                     // still being processed.
+
+        TSF_AllocatingOutOfMemoryException = 0x00000800, // Set while the classlib tries to allocate an OutOfMemoryException,
+                                                    // so that a nested out of memory failure uses the preallocated one.
+                                                    // This is not a managed thread static, since accessing one may allocate.
     };
 private:
 
@@ -302,6 +306,9 @@ public:
     bool                IsDoNotTriggerGcSet();
     void                SetDoNotTriggerGc();
     void                ClearDoNotTriggerGc();
+
+    bool                TryEnterAllocatingOutOfMemoryException();
+    void                ExitAllocatingOutOfMemoryException();
 
     bool                IsDetached();
     void                SetDetached();
