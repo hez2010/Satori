@@ -9311,7 +9311,7 @@ void gc_heap::get_card_table_element_layout (uint8_t* start, uint8_t* end, size_
     for (int element = brick_table_element; element <= total_bookkeeping_elements; element++)
     {
         layout[element] = layout[element - 1] + sizes[element - 1];
-        if ((element != total_bookkeeping_elements) && (sizes[element] != 0))
+        if (element != total_bookkeeping_elements)
         {
             layout[element] = ALIGN_UP(layout[element], alignment[element]);
         }
@@ -38201,6 +38201,14 @@ void gc_heap::bgc_thread_stub (void* arg)
         GCToOSInterface::Sleep (100);
     }
     dprintf (6666, ("h%d %s", heap->heap_number, (wait_p ? "waited" : "did not wait")));
+#endif
+
+#ifdef MULTIPLE_HEAPS
+    // On Linux, background GC threads inherit the affinity of the server GC thread that creates them.
+    if (!gc_thread_no_affinitize_p && !GCToOSInterface::ResetThreadAffinity())
+    {
+        dprintf (1, ("Failed to reset affinity for background GC thread %d", heap->heap_number));
+    }
 #endif
 
     heap->bgc_thread = GCToEEInterface::GetThread();

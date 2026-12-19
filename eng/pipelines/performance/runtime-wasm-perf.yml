@@ -19,7 +19,7 @@ resources:
     - repository: performance
       type: github
       name: dotnet/performance
-      endpoint: public
+      endpoint: 'GitHub - dotnet + NuGet'
 
 variables:
   - template: /eng/pipelines/common/variables.yml
@@ -34,6 +34,7 @@ extends:
         parameters:
           runtimeRepoAlias: self
           performanceRepoAlias: performance
+          runMono: true
           runProfile: 'v8'
           jobParameters:
             onlySanityCheck: true
