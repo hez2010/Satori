@@ -8,6 +8,8 @@ namespace System.Formats.Cbor
 {
     public partial class CborReader
     {
+        private const int MaxRetainedKeyEncodingRangeCount = 10_000;
+
         private KeyEncodingComparer? _keyEncodingComparer;
         private Stack<HashSet<(int Offset, int Length)>>? _pooledKeyEncodingRangeAllocations;
 
@@ -31,6 +33,7 @@ namespace System.Formats.Cbor
         {
             int? length;
             CborInitialByte header = PeekInitialByte(expectedType: CborMajorType.Map);
+            EnsureMaxDepthNotExceeded();
 
             if (header.AdditionalInfo == CborAdditionalInfo.IndefiniteLength)
             {
@@ -188,7 +191,7 @@ namespace System.Formats.Cbor
 
         private void ReturnKeyEncodingRangeAllocation(HashSet<(int Offset, int Length)>? allocation)
         {
-            if (allocation != null)
+            if (allocation is not null && allocation.Count <= MaxRetainedKeyEncodingRangeCount)
             {
                 _pooledKeyEncodingRangeAllocations ??= new Stack<HashSet<(int Offset, int Length)>>();
                 _pooledKeyEncodingRangeAllocations.Push(allocation);
